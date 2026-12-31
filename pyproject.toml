@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "webhook-hmac-replay-shield"
+version = "0.1.0"
+description = "Verifies incoming AI webhook payloads (X-Signature-256 HMAC-SHA256 constant-time check, timestamp skew window, and sliding-window nonce replay cache)"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+    {name = "Ejaj Mahmud", email = "dev@ejajmahmud.com"}
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+]
+dependencies = []
+
+[project.scripts]
+webhook-hmac-replay-shield = "webhook_hmac_replay_shield.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["webhook_hmac_replay_shield*"]
